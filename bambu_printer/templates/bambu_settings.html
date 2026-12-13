@@ -7,30 +7,30 @@
 
 {% block content %}
 <div class="max-w-7xl mx-auto">
-    <div class="mb-8">
-        <div class="flex items-center justify-between">
-            <div>
-                <h1 class="text-4xl pb-1 font-bold bg-gradient-to-r from-emerald-600 to-emerald-400 bg-clip-text text-transparent mb-1">
+    <div class="mb-6 sm:mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+            <div class="min-w-0">
+                <h1 class="text-2xl sm:text-4xl pb-1 font-bold bg-gradient-to-r from-emerald-600 to-emerald-400 bg-clip-text text-transparent mb-0.5 sm:mb-1">
                     Printer Settings
                 </h1>
-                <p class="text-gray-600">Manage your Bambu Lab printer connections</p>
+                <p class="text-sm sm:text-base text-gray-600">Manage your Bambu Lab printer connections</p>
             </div>
-            <div class="flex items-center space-x-3">
-                <a href="{{ url_for('bambu_printer.index') }}" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors inline-flex items-center">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <a href="{{ url_for('bambu_printer.index') }}" class="px-3.5 py-2 sm:px-4 text-sm sm:text-base bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors inline-flex items-center">
                     <i class="fas fa-print mr-2"></i>Printers
                 </a>
-                <a href="{{ url_for('bambu_printer.devices_page') }}" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors inline-flex items-center">
+                <a href="{{ url_for('bambu_printer.devices_page') }}" class="px-3.5 py-2 sm:px-4 text-sm sm:text-base bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors inline-flex items-center">
                     <i class="fas fa-desktop mr-2"></i>Devices
                 </a>
-                <a href="/" class="px-4 py-2 bg-zinc-500 text-white rounded-lg hover:bg-zinc-600 transition-colors inline-flex items-center">
+                <a href="/" class="px-3.5 py-2 sm:px-4 text-sm sm:text-base bg-zinc-500 text-white rounded-lg hover:bg-zinc-600 transition-colors inline-flex items-center">
                     <i class="fas fa-arrow-left mr-2"></i>Back to Home
                 </a>
             </div>
         </div>
     </div>
 
-    <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">
+    <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-6 mb-6">
+        <h2 class="text-base sm:text-xl font-semibold text-gray-800 mb-4">
             <i class="fas fa-plus-circle mr-2 text-emerald-600"></i>Add Printer
         </h2>
         <form id="add-printer-form" class="space-y-4">
@@ -60,28 +60,28 @@
         </form>
     </div>
 
-    <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">
+    <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-6 mb-6">
+        <h2 class="text-base sm:text-xl font-semibold text-gray-800 mb-4">
             <i class="fas fa-list mr-2 text-emerald-600"></i>Configured Printers
         </h2>
         <div id="printer-list" class="space-y-3">
             {% if printers %}
             {% for printer in printers %}
-            <div class="printer-entry flex items-center justify-between p-4 rounded-lg border border-gray-200" data-printer-id="{{ printer.id }}">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+            <div class="printer-entry flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 sm:p-4 rounded-lg border border-gray-200" data-printer-id="{{ printer.id }}">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center shrink-0">
                         <i class="fas fa-print text-emerald-600"></i>
                     </div>
-                    <div>
-                        <p class="font-medium text-gray-900">{{ printer.name }}</p>
-                        <p class="text-sm text-gray-500">{{ printer.ip }} · {{ printer.serial }}</p>
+                    <div class="min-w-0">
+                        <p class="font-medium text-gray-900 truncate">{{ printer.name }}</p>
+                        <p class="text-xs sm:text-sm text-gray-500 break-all">{{ printer.ip }} · {{ printer.serial }}</p>
                     </div>
                 </div>
-                <div class="flex items-center space-x-2">
-                    <button onclick="editPrinter('{{ printer.id }}', '{{ printer.name }}', '{{ printer.ip }}', '{{ printer.serial }}', '{{ printer.access_code }}')" class="px-3 py-1.5 text-sm text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors">
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="editPrinter('{{ printer.id }}', '{{ printer.name }}', '{{ printer.ip }}', '{{ printer.serial }}', '{{ printer.access_code }}')" class="flex-1 sm:flex-none px-3 py-1.5 text-sm text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors">
                         <i class="fas fa-edit mr-1"></i>Edit
                     </button>
-                    <button onclick="removePrinter('{{ printer.id }}')" class="px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                    <button onclick="removePrinter('{{ printer.id }}')" class="flex-1 sm:flex-none px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors">
                         <i class="fas fa-trash mr-1"></i>Remove
                     </button>
                 </div>
@@ -94,8 +94,8 @@
     </div>
 
     <!-- Edit Printer Modal -->
-    <div id="edit-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-        <div class="bg-white rounded-2xl shadow-xl p-6 w-full max-w-lg mx-4">
+    <div id="edit-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-3 sm:p-4 overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-xl p-4 sm:p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <h2 class="text-xl font-semibold text-gray-800 mb-4">
                 <i class="fas fa-edit mr-2 text-emerald-600"></i>Edit Printer
             </h2>
